@@ -1,0 +1,7 @@
+model,topic,status,specification,MAE,MSE,RMSE,MAPE,selected
+Moving Average (k=2),Topic 3,Group result,"Mean of the 2 most recent values, forecasts generated recursively (k chosen by lowest training MSE)",231.75358886427844,73457.95820366096,271.0312863926616,19.866535134780808,True
+Single Exponential Smoothing (α=0.999),Topic 3,Group result,"Single exponential smoothing, alpha = 0.999 (lowest training MSE)",246.74114809315435,82522.68191211186,287.2676137543386,21.153014974732322,False
+Naïve,Topic 3,Group result,Latest actual price held for all forecast months (Apr 2023 = 844.97 sen/kg),246.78883272732736,82551.15116530741,287.317161278799,21.157191443666594,False
+"ARIMA(1,1,0)",Topic 5,Group result,"ARIMA(1,1,0), AR1 = 0.3954, estimated by maximum likelihood in SAS",257.9382,88252.7034,297.0736,22.1894,False
+Linear Trend Regression,Topic 4,Group result,Linear trend: Y = 1028.1977 - 1.3419 t,320.1076116732808,128839.46877955872,358.9421524139492,27.80565110234839,False
+Seasonal Dummy Regression,Topic 4,Group result,Trend + 11 monthly dummies (December = base),323.24876129876606,128802.8230934301,358.8911019981271,28.254990233233286,False

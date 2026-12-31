@@ -1,0 +1,215 @@
+{
+ "winners": {
+  "Topic 3": "Moving Average (k=2)",
+  "Topic 4": "Linear Trend Regression",
+  "Topic 5": "ARIMA(1,1,0)"
+ },
+ "topics": {
+  "Topic 3": {
+   "title": "Univariate forecasting methods",
+   "models": [
+    "Naïve",
+    "Moving Average (k=2)",
+    "Single Exponential Smoothing (α=0.999)"
+   ],
+   "reason": "Moving Average (k = 2) recorded the lowest MAE, MSE, RMSE and MAPE of the three univariate methods on the 43 test months.",
+   "ma_k": [
+    [
+     2,
+     6133.04
+    ],
+    [
+     3,
+     8872.88
+    ],
+    [
+     4,
+     11660.92
+    ],
+    [
+     5,
+     14317.62
+    ],
+    [
+     6,
+     16808.16
+    ],
+    [
+     7,
+     19093.85
+    ],
+    [
+     8,
+     21144.92
+    ],
+    [
+     9,
+     23029.27
+    ],
+    [
+     10,
+     24815.49
+    ],
+    [
+     11,
+     26506.68
+    ],
+    [
+     12,
+     27976.65
+    ]
+   ],
+   "ses_alpha": [
+    [
+     0.1,
+     30285.28
+    ],
+    [
+     0.2,
+     16673.12
+    ],
+    [
+     0.3,
+     11599.14
+    ],
+    [
+     0.4,
+     8900.68
+    ],
+    [
+     0.5,
+     7189.12
+    ],
+    [
+     0.6,
+     6006.46
+    ],
+    [
+     0.7,
+     5152.83
+    ],
+    [
+     0.8,
+     4522.72
+    ],
+    [
+     0.9,
+     4053.94
+    ],
+    [
+     0.95,
+     3867.35
+    ],
+    [
+     0.999,
+     3710.87
+    ]
+   ],
+   "ses_best": [
+    0.999,
+    3710.87
+   ]
+  },
+  "Topic 4": {
+   "title": "Time series regression",
+   "models": [
+    "Linear Trend Regression",
+    "Seasonal Dummy Regression"
+   ],
+   "reason": "The linear trend model has the higher adjusted R² (0.0702 vs 0.0312), is significant overall (F-test p = 0.0003) and has the lower test MAE and MAPE. The 11 seasonal dummies are not jointly significant (partial F = 0.38, p = 0.9631).",
+   "stats": [
+    [
+     "Adjusted R²",
+     "0.0702",
+     "0.0312"
+    ],
+    [
+     "Overall F-test p-value",
+     "0.0003",
+     "0.1451"
+    ],
+    [
+     "Partial F-test for seasonal dummies",
+     "–",
+     "F = 0.38, p = 0.9631"
+    ],
+    [
+     "Durbin–Watson D",
+     "0.0680",
+     "0.0595"
+    ]
+   ]
+  },
+  "Topic 5": {
+   "title": "Box-Jenkins methodology (ARIMA)",
+   "models": [
+    "ARIMA(1,1,0)"
+   ],
+   "reason": "ARIMA(1,1,0) has the lowest AIC and SBC, a significant AR(1) term (p < 0.0001) and residuals that behave like white noise (all Ljung-Box p-values > 0.05).",
+   "candidates": [
+    [
+     "ARIMA(1,1,0)",
+     "AR1 = 0.3954 (p < 0.0001)",
+     1865.43,
+     1871.72,
+     "Selected"
+    ],
+    [
+     "ARIMA(1,1,1)",
+     "AR1 = 0.4080 (p = 0.0225), MA1 = 0.0150 (p = 0.9388)",
+     1867.42,
+     1876.85,
+     "MA1 not significant"
+    ],
+    [
+     "ARIMA(0,1,1)",
+     "MA1 = −0.3437 (p < 0.0001)",
+     1869.99,
+     1876.27,
+     "Adequate"
+    ],
+    [
+     "ARIMA(0,1,0)",
+     "No AR or MA term",
+     1892.51,
+     1895.65,
+     "Inadequate"
+    ]
+   ],
+   "ljung": [
+    [
+     6,
+     0.6373
+    ],
+    [
+     12,
+     0.5297
+    ],
+    [
+     18,
+     0.6405
+    ],
+    [
+     24,
+     0.5774
+    ],
+    [
+     30,
+     0.6571
+    ]
+   ]
+  }
+ },
+ "meta": {
+  "ntr": 172,
+  "nte": 43,
+  "train": [
+   "Jan 2009",
+   "Apr 2023"
+  ],
+  "test": [
+   "May 2023",
+   "Nov 2026"
+  ]
+ }
+}
