@@ -17,7 +17,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 st.set_page_config(page_title="SMR CV Price Forecasting Dashboard", page_icon="📈", layout="wide")
-DATA = Path(__file__).parent / "data"
+HERE = Path(__file__).parent
+DATA = HERE / "data" if (HERE / "data" / "prices.csv").exists() else HERE   # works with or without the data folder
 
 
 # ====================================================================== data
